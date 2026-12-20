@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/bluebook.gd" id="1"]
+
+[sub_resource type="CapsuleShape3D" id="cap"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="body"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="coat"]
+albedo_color = Color(0.18, 0.24, 0.36, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="camera_box"]
+size = Vector3(0.18, 0.12, 0.1)
+
+[node name="BlueBookAirman" type="CharacterBody3D" groups=["civilians", "bluebook"]]
+script = ExtResource("1")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("cap")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("body")
+surface_material_override/0 = SubResource("coat")
+
+[node name="Camera" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1.35, -0.35)
+mesh = SubResource("camera_box")
+
+[node name="Torch" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0.25, 1.3, -0.2)
+light_color = Color(1, 0.88, 0.65, 1)
+light_energy = 2.0
+spot_range = 14.0
+spot_angle = 18.0

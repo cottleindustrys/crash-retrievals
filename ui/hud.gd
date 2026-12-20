@@ -97,6 +97,12 @@ func _show_debrief(report: Dictionary) -> void:
 		notes.append("Reporter referred to the Army. Expect a softened broadcast.")
 	if f.get(&"reporter_stayed", false):
 		notes.append("Reporter remained on scene. Broadcast content unknown.")
+	if f.get(&"bluebook_chaff", false):
+		notes.append("Blue Book team accepted radar chaff as impact debris. Expect the case filed as a meteor.")
+	if f.get(&"bluebook_misdirected", false):
+		notes.append("Blue Book team searched the far ridge and found nothing.")
+	if f.get(&"bluebook_saw_it", false):
+		notes.append("Blue Book officers viewed the object. Wright-Patterson will ask questions.")
 	_debrief_text.text = """[b]AFTER-ACTION FILE — TOP SECRET[/b]
 Kecksburg, Westmoreland County, Pennsylvania · 9 December 1965
 

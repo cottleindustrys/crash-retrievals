@@ -16,6 +16,8 @@ func _ready() -> void:
 		var pos := Vector3(rng.randf_range(-area, area), 0, rng.randf_range(-area, area))
 		if pos.length() < clearing_radius:
 			continue
+		if absf(pos.x) < 5.0 and pos.z < 0.0:
+			continue  # the lane the lowboy drives up
 		var h := rng.randf_range(9.0, 16.0)
 		var trunk := CSGCylinder3D.new()
 		trunk.radius = rng.randf_range(0.18, 0.4)

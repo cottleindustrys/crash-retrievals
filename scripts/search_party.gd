@@ -11,6 +11,9 @@ extends Node3D
 @export var reporter_scene: PackedScene
 ## Seconds after mission start that the radio reporter arrives. Negative = never.
 @export var reporter_time := 75.0
+@export var bluebook_scene: PackedScene
+## Seconds after mission start that the Blue Book team arrives. Negative = never.
+@export var bluebook_time := 210.0
 
 var _elapsed := 0.0
 var _next := 0
@@ -27,6 +30,11 @@ func _process(delta: float) -> void:
 		reporter_time = -1.0
 		_spawn_one(reporter_scene, Vector3(-spawn_radius, 0.1, 10))
 		print("The reporter reached the woods")
+	if bluebook_scene and bluebook_time >= 0.0 and _elapsed >= bluebook_time:
+		bluebook_time = -1.0
+		for i in 3:
+			_spawn_one(bluebook_scene, Vector3(10 + i * 1.5, 0.1, spawn_radius))
+		print("Blue Book team from Oakdale arrived")
 	if _next < arrival_times.size() and _elapsed >= arrival_times[_next]:
 		_spawn_group()
 		_next += 1

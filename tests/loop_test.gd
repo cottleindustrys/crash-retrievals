@@ -23,8 +23,17 @@ func _run():
 	gs.resolve_choice(1)  # take the film
 	print("film_taken: ", gs.flags.get(&"film_taken", false), " reporter leaving: ", reporter.state == reporter.State.LEAVING)
 	var acorn = main.get_node("Acorn")
+	var lowboy = main.get_node("Lowboy")
+	lowboy.drive_in_time = 0.3
+	lowboy.drive_out_time = 0.3
+	acorn.lift_time = 0.3
 	acorn.interact(null)  # document
-	acorn.interact(null)  # cover story
+	acorn.interact(null)  # radio for the lowboy
+	await create_timer(0.6).timeout
+	print("ready to rig: ", acorn.stage == acorn.Stage.READY_TO_RIG)
+	acorn.interact(null)  # rig and lift
+	await create_timer(1.2).timeout
+	print("on the truck: ", acorn.get_parent().name, " dialogue: ", gs.in_dialogue)
 	gs.resolve_choice(0)  # meteor
 	await process_frame
 	print("result: ", holder[0].get("result"), " story: ", holder[0].get("cover_story"))

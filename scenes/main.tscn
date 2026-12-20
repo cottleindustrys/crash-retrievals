@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/kecksburg.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
@@ -7,6 +7,9 @@
 [ext_resource type="Script" path="res://scripts/search_party.gd" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/fireman.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/reporter.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/bluebook_airman.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/lowboy.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/cold_open.tscn" id="10"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -70,6 +73,7 @@ size = Vector3(2.2, 0.8, 7.6)
 [node name="Acorn" type="StaticBody3D" parent="."]
 transform = Transform3D(0.94, 0.17, 0.3, -0.26, 0.9, 0.35, -0.21, -0.4, 0.89, 0, 0.9, 0)
 script = ExtResource("3")
+lowboy_path = NodePath("../Lowboy")
 
 [node name="Body" type="CSGCylinder3D" parent="Acorn"]
 radius = 1.3
@@ -117,3 +121,10 @@ script = ExtResource("5")
 fireman_scene = ExtResource("6")
 target_path = NodePath("../Acorn")
 reporter_scene = ExtResource("7")
+bluebook_scene = ExtResource("8")
+
+[node name="Lowboy" parent="." instance=ExtResource("9")]
+
+[node name="ColdOpen" parent="." instance=ExtResource("10")]
+environment_path = NodePath("../WorldEnvironment")
+player_path = NodePath("../Player")
