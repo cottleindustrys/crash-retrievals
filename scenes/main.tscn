@@ -1,9 +1,12 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/kecksburg.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/acorn.gd" id="3"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/search_party.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/fireman.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/reporter.tscn" id="7"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
@@ -108,3 +111,9 @@ omni_range = 5.0
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, -22)
 
 [node name="HUD" parent="." instance=ExtResource("4")]
+
+[node name="SearchParty" type="Node3D" parent="."]
+script = ExtResource("5")
+fireman_scene = ExtResource("6")
+target_path = NodePath("../Acorn")
+reporter_scene = ExtResource("7")

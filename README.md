@@ -26,3 +26,17 @@ Built with **Godot 4.8** (standard build, GDScript). Plan: see the project's "Cr
 - `scripts/acorn.gd` – the object: blue arcs, flashlight interference, documenting
 - `scripts/kecksburg.gd` – scatters placeholder trees (fixed seed)
 - `ui/` – HUD (prompt and clock)
+
+## What's playable now
+1. Search parties of volunteer firemen arrive at 0:20, 2:00 and 4:20. Each second they can see the craft raises **public** Exposure. Look at one and press **E** to order him out.
+2. The radio reporter arrives at 1:15 and raises **press** Exposure. Talk to him (**E**) and choose: steer him to the meteor story, take his film, or let him stay.
+3. Press **E** on the acorn to photograph it, then **E** again to radio for the lowboy and pick the cover story.
+4. The after-action file scores the night: CLEAN, NOISY or BURNED.
+
+## Tests
+Run headless from the project folder:
+```
+godot --headless -s res://tests/smoke_test.gd
+godot --headless -s res://tests/cordon_test.gd
+godot --headless -s res://tests/loop_test.gd
+```
