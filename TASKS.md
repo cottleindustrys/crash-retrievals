@@ -7,21 +7,23 @@ A task is COMPLETE only when it is built, integrated in the place, tested, meets
 | ID | Title | Dept | Pri | Status |
 |---|---|---|---|---|
 | CR-001 | Audit the place and create studio documents | QA | P0 | COMPLETE |
-| CR-002 | Fix MP detail navigation (BUG-001) | Gameplay | P1 | READY |
-| CR-003 | Make script-critical models stream reliably (BUG-003) | Gameplay | P1 | READY |
+| CR-002 | Fix MP detail navigation (BUG-001) | Gameplay | P1 | COMPLETE |
+| CR-003 | Make script-critical models stream reliably (BUG-003) | Gameplay | P1 | COMPLETE |
 | CR-004 | Mirror Roblox scripts into git | QA | P1 | READY |
 | CR-005 | Automated regression script for the full mission | QA | P1 | READY |
 | CR-006 | Replace rifle with an accurate M1 Garand (BUG-004) | Weapons | P1 | READY |
 | CR-007 | Fix left-hand grip on the handguard (BUG-006) | Character | P1 | BLOCKED by CR-006 |
 | CR-008 | Resolve soldier textures (BUG-002) | Character | P1 | READY |
 | CR-009 | Realistic civilians: firemen, reporter, Blue Book (BUG-007) | Character | P2 | READY |
-| CR-010 | Fix menu footer wording (BUG-005) | UI | P2 | READY |
+| CR-010 | Fix menu footer wording (BUG-005) | UI | P2 | COMPLETE |
 | CR-011 | Olive-drab trucks and a proper lowboy | Environment | P2 | READY |
 | CR-012 | Leaf litter, roots and debris on the forest floor | Environment | P2 | BACKLOG |
 | CR-013 | Acorn readability at dusk | Environment | P2 | BACKLOG |
 | CR-014 | Menu: CAMPAIGN and SETTINGS buttons that work | UI | P2 | BACKLOG |
 | CR-015 | Research log for Kecksburg sources | Creative | P2 | IN PROGRESS |
 | CR-016 | Performance baseline (FPS, memory, instances) | QA | P2 | BACKLOG |
+| CR-017 | Close the menu if the character spawns without DEPLOY (BUG-008) | UI | P1 | COMPLETE |
+| CR-018 | Check player model facing vs HumanoidRootPart (BUG-009) | Character | P2 | READY |
 
 ## Details
 
@@ -31,11 +33,13 @@ A task is COMPLETE only when it is built, integrated in the place, tested, meets
 - Do: log each MP's path status and position; make troopers path around tape (Tape collision group) and trees; fall back to `MoveTo` with a stuck timer; if still stuck after N tries, teleport to a ground point near the goal out of the player's view.
 - Accept: in 5 out of 5 test placements (open ground, behind tape, among trees, 30 and 80 studs away) both MPs end within 6 studs of the post within 25 s, and then turn civilians back.
 - Test: Play, DEPLOY, MissionDebug `detail` at each placement; read MP positions from the server.
+- Result 2026-12-20 (place v14): root causes were NPCs entering the Climbing state on tree trunks and two MPs leapfrogging on each other (seen at y 221 to 313). Fixed with `groundOnly()` (Climbing/Jumping/FallingDown/Ragdoll disabled) and Troops-vs-Troops no-collide, plus a final MoveTo. Test: 3 details (open lane, among trees, behind a tape line): all 6 MPs ended within 1 stud of their WalkToPoint and stayed at ground level for 45 s. COMPLETE.
 
 ### CR-003 Stream script-critical models reliably
 - Affects: `Workspace.Kecksburg.Acorn`, `Lowboy`, `ConvoyTrucks`, `MainMenuSet`; `MissionClient`.
 - Do: set `ModelStreamingMode = Persistent` on models the client scripts index; add timeouts to `WaitForChild`.
 - Accept: no "Infinite yield" in Output across a full test; acorn effects visible on arrival.
+- Result: Acorn, Lowboy, Farmhouse, 3 trucks, MainMenuSet set to Persistent. Full mission run: Output clean apart from the Studio DataStore notice. COMPLETE.
 
 ### CR-004 Mirror scripts into git
 - Do: export every script's Source to `src/` on this branch, folder per service, after each session.

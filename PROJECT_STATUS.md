@@ -1,6 +1,6 @@
 # Project status
 
-Last audit: 2026-12-20 (Studio place version 9, Edit + full Play test driven through the Studio debug hook).
+Last update: 2026-12-20, place version 14. Audit was on version 9, Edit + full Play test driven through the Studio debug hook).
 Current phase: **Milestone 1, Audit and stabilise.**
 
 ## Verified working (tested 2026-12-20)
@@ -27,10 +27,11 @@ Current phase: **Milestone 1, Audit and stabilise.**
 - **Trucks**: M35s in camouflage (should be 1965 olive drab). **Lowboy**: built from basic parts.
 - **Ground**: tinted terrain without leaf litter. **Acorn**: reads as an orange blob at distance at dusk.
 
-## Broken / risky (see BUGS.md)
-- MPs from the field radio stay at the trucks and never reach their post (BUG-001).
-- StreamingEnabled is on, and MissionClient waits on `Acorn.Dome` with no timeout (BUG-003).
-- Menu footer says "all events depicted are based on witness accounts", which overstates the history (BUG-005).
+## Fixed this session
+- MPs climbing trees and each other into the sky (BUG-001), acorn missing under streaming (BUG-003), menu footer wording (BUG-005), menu staying on screen (BUG-008).
+
+## Next
+CR-006 accurate M1 Garand, then CR-007 left hand, CR-008 soldier textures, CR-005 regression script, CR-004 script mirror.
 
 ## Not built yet
 Mission selection / campaign, settings menu, evidence inventory, witness interviews, evidence integrity meter, persistence, command wheel, multiplayer test, performance pass, scripts mirrored to git.

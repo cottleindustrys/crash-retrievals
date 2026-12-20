@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 (session: stabilise, place v14)
+- MissionServer: `groundOnly()` disables Climbing/Jumping/FallingDown/Ragdoll on NPCs and MPs; Troops collision group no longer collides with itself; MPs finish with a direct MoveTo onto the post. (CR-002, BUG-001)
+- Streaming: Acorn, Lowboy, Farmhouse, M35 trucks and MainMenuSet set to ModelStreamingMode.Persistent. (CR-003, BUG-003)
+- MainMenuClient: closes on first CharacterAdded (BUG-008); footer now reads "Based on the 1965 Kecksburg incident. Units, orders and documents are fictional." (CR-010)
+- Tests: 3 MP details (lane, trees, behind tape) all at post, ground level for 45 s; full mission regression to Done with clean Output; menu screenshot; remote-only deploy closes menu.
+
 ## 2026-12-20 (session: audit)
 - Audit of place version 9. No game changes yet. Created the studio documents on branch `roblox`.
 - Test: full mission driven through `ServerStorage.MissionDebug` (stakes, MP detail, skip clock, NPC choices, acorn stages) to the after-action file. Found BUG-001 and BUG-003; logged BUG-002 and BUG-004 to BUG-007.
