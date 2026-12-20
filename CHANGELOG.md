@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 (session: rifle, place v16)
+- New generated wooden service rifle replaces the AK-looking placeholder in `Props.Rifle`, `StarterPack.M1 Rifle.Handle` and the menu crate. Old mesh parked in `ServerStorage.Rifle_AKPlaceholder`. (CR-006, BUG-004)
+- RifleViewmodel: ADS moved to (0, -0.5, -2.85); left hand forePoint (0, -0.08, -L*0.24), roll 90. (CR-007)
+- MainMenuClient: also closes if the character already exists when it starts listening (BUG-008 follow-up).
+- Tests: hip and ADS screenshots; regression run to Stage=Done with 2 MPs grounded and armed; Output clean.
+
 ## 2026-12-20 (session: stabilise, place v14)
 - MissionServer: `groundOnly()` disables Climbing/Jumping/FallingDown/Ragdoll on NPCs and MPs; Troops collision group no longer collides with itself; MPs finish with a direct MoveTo onto the post. (CR-002, BUG-001)
 - Streaming: Acorn, Lowboy, Farmhouse, M35 trucks and MainMenuSet set to ModelStreamingMode.Persistent. (CR-003, BUG-003)

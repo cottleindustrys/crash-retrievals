@@ -11,8 +11,8 @@ A task is COMPLETE only when it is built, integrated in the place, tested, meets
 | CR-003 | Make script-critical models stream reliably (BUG-003) | Gameplay | P1 | COMPLETE |
 | CR-004 | Mirror Roblox scripts into git | QA | P1 | READY |
 | CR-005 | Automated regression script for the full mission | QA | P1 | READY |
-| CR-006 | Replace rifle with an accurate M1 Garand (BUG-004) | Weapons | P1 | READY |
-| CR-007 | Fix left-hand grip on the handguard (BUG-006) | Character | P1 | BLOCKED by CR-006 |
+| CR-006 | Replace rifle with an accurate M1 Garand (BUG-004) | Weapons | P1 | TESTING |
+| CR-007 | Fix left-hand grip on the handguard (BUG-006) | Character | P1 | IN PROGRESS |
 | CR-008 | Resolve soldier textures (BUG-002) | Character | P1 | READY |
 | CR-009 | Realistic civilians: firemen, reporter, Blue Book (BUG-007) | Character | P2 | READY |
 | CR-010 | Fix menu footer wording (BUG-005) | UI | P2 | COMPLETE |
@@ -53,10 +53,12 @@ A task is COMPLETE only when it is built, integrated in the place, tested, meets
 - Affects: `ReplicatedStorage.Props.Rifle`, `StarterPack.M1 Rifle.Handle`, `RifleViewmodel` offsets, menu crate prop.
 - Do: generate or source (license-checked, free) an M1 Garand: 43.6 in long, walnut stock and handguard, no protruding magazine, rear aperture sight, front post sight, leather sling.
 - Accept: side-by-side screenshot reads as an M1 Garand; ADS lines up rear aperture with front post; viewmodel, MPs and menu all use the new mesh.
+- Progress (v16): generated rifle (asset 96453849616689) with full-length wood, no magazine, front sight ears and sling replaced `Props.Rifle`, the tool Handle and 2 menu-crate props; old AK mesh kept at `ServerStorage.Rifle_AKPlaceholder`. ADS centres the front sight. Still TESTING: the mesh has a bolt-action style knob (reads more Springfield than Garand), wood is bright red-brown (texture, cannot be tinted), and the stock fills the lower screen when aiming. Creator Store M1 meshes exist but several are ripped from other games, so not used without your OK.
 
 ### CR-007 Left-hand grip
 - Depends on: CR-006. Affects: `RifleViewmodel` (`forePoint`, `HAND_SPIN_L`).
 - Accept: at hip, aim and sprint, the left glove wraps the handguard with no visible gap or clipping in screenshots.
+- Progress (v16): forePoint raised to the fore-end and fist rolled 90 degrees; the glove now touches the wood instead of hanging on the sling, but does not wrap it yet.
 
 ### CR-008 Soldier textures
 - Do: retry texture processing (re-generate avatar or re-upload maps); if Roblox still fails, keep tints and add a beret and face detail mesh.

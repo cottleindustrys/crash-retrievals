@@ -7,9 +7,9 @@ Severity: S1 blocks play, S2 breaks a feature, S3 visual or minor.
 | BUG-001 | S2 | MPs climb trees and each other into the sky | FIXED v14 |
 | BUG-002 | S3 | Generated soldier textures fail to load | OPEN (workaround: tint) |
 | BUG-003 | S2 | Client waits forever on Acorn.Dome under streaming | FIXED v14 |
-| BUG-004 | S3 | Rifle placeholder looks like an AK-47 | OPEN |
+| BUG-004 | S3 | Rifle placeholder looks like an AK-47 | FIXED v16 (refinement in CR-006) |
 | BUG-005 | S3 | Menu footer overstates the history | FIXED v14 |
-| BUG-006 | S3 | Left glove sits on the sling, not the handguard | OPEN |
+| BUG-006 | S3 | Left glove sits on the sling, not the handguard | IMPROVED v16 |
 | BUG-007 | S3 | Civilian NPCs are default blocky avatars | OPEN |
 | BUG-008 | S2 | Menu stays on screen if the character spawns without the DEPLOY button | FIXED v14 |
 | BUG-009 | S3 | Character model pivot may face opposite its HumanoidRootPart | OPEN (unconfirmed) |
@@ -43,7 +43,7 @@ Severity: S1 blocks play, S2 breaks a feature, S3 visual or minor.
 
 ### BUG-008 Menu stays on screen without DEPLOY
 - Repro: fire `MainMenu.Deploy` from anywhere but the button (or any server-side spawn). The menu stayed drawn over the mission and the cover-story card.
-- Fix: MainMenuClient closes itself on the first CharacterAdded. Verified: menu gone 6 s after a remote-only deploy.
+- Fix: MainMenuClient closes itself on the first CharacterAdded, or at once if the character already exists when the menu script reaches that point. Verified twice (deploy fired at 9 s and at 0 s).
 
 ### BUG-009 Model pivot vs HumanoidRootPart facing (unconfirmed)
 - In a test, pivoting the character to face +Z placed the MP post 4 studs behind it (LookVector of HRP pointed -Z). Check that the generated model's visible front matches the HRP front in normal play.
