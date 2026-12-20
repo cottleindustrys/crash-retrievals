@@ -1,0 +1,6 @@
+# Godot cache and builds
+.godot/
+/android/
+/build/
+*.tmp
+.DS_Store
